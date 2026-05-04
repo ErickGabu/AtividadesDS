@@ -1,0 +1,61 @@
+import java.util.Scanner;
+
+public class testeAluno {
+
+	public static void main(String[] args) {
+		AlunoDao03 dao03 = new AlunoDao03();
+		Scanner lerInt = new Scanner(System.in);
+		Scanner lerString = new Scanner(System.in);
+
+		int opcao = 0, resultado = 1, id;
+		String nome, cpf;
+		
+		while(resultado == 1) {
+		System.out.println("INDIQUE A OPERAÇÃO DESEJADA!");
+		System.out.println("1 - Inserir");
+		System.out.println("2 - Atualizar");
+		System.out.println("3 - Deletar");
+		System.out.println("4 - Listar");
+		opcao = lerInt.nextInt(); 
+		
+		switch (opcao) {
+		case 1: 
+			System.out.println("Digite o nome: ");
+			nome = lerString.nextLine();
+			System.out.println("Digite o cpf: ");
+			cpf = lerString.nextLine();
+			dao03.inserir(nome, cpf);
+			break;
+		
+		case 2: 
+			System.out.println("Digite o id do aluno que deseja atualizar: ");
+			id = lerInt.nextInt();
+			System.out.println("Digite o novo nome: ");
+			nome = lerString.nextLine();
+			System.out.println("Digite o novo cpf: ");
+			cpf = lerString.nextLine();
+			dao03.atualizar(nome, cpf, id);
+			break;
+		
+		case 3: 
+			System.out.println("Digite id do aluno que deseja deletar: ");
+			id = lerInt.nextInt();
+			dao03.delete(id);
+			break;
+		
+		case 4: 
+			System.out.println("Lista de Alunos: ");
+			for(String gg : dao03.listar()) {
+				System.out.println(gg);
+			}
+			break;
+		
+		default:
+				System.out.println("Opção Inválida!");
+		}
+		System.out.println("Deseja realizar mais alguma operação? ");
+		System.out.println("Yes = 1 / No = 2");
+		resultado = lerInt.nextInt();
+		}
+	}
+}

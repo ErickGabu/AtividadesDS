@@ -7,11 +7,11 @@ import java.util.List;
 
 public class ProdutosDAO {
 	// Insert na tabela unidades
-	public void inserirUNI(String cigla, int unidade) {
+	public void inserirUNI(String cigla, String unidade) {
 		String sql = "INSERT INTO unidades(cigla, unidade) VALUES (?,?)";
 		try (Connection conn = Conexao.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, cigla);
-			stmt.setInt(2, unidade);
+			stmt.setString(2, unidade);
 			stmt.executeUpdate();
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -20,11 +20,11 @@ public class ProdutosDAO {
 	}
 
 	// Insert na tabela produtos
-	public void inserirProd(String nome_produto, int quantidade, int cod_unidade, double preco_unitario) {
+	public void inserirProd(String nome_produto, double quantidade, int cod_unidade, double preco_unitario) {
 		String sql = "INSERT INTO produtos(nome_produto, quantidade, cod_unidade, preco_unitario) VALUES (?,?,?,?)";
 		try (Connection conn = Conexao.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, nome_produto);
-			stmt.setInt(2, quantidade);
+			stmt.setDouble(2, quantidade);
 			stmt.setInt(3, cod_unidade);
 			stmt.setDouble(4, preco_unitario);
 			stmt.executeUpdate();
@@ -42,9 +42,9 @@ public class ProdutosDAO {
 				java.sql.Statement stms = conn.createStatement();
 				ResultSet rs = stms.executeQuery(sql)) {
 			while (rs.next()) {
-				prod.add("id: " + rs.getInt("id_produtos") + " - " + "Produto: " + rs.getString("nome_produto") + " - "
+				prod.add("Id: " + rs.getInt("id_produtos") + " - " + "Nome: " + rs.getString("nome_produto") + " - "
 						+ "Quantidade: " + rs.getInt("quantidade") + " - " + "Código da unidade: " + rs.getInt("cod_unidade") + " - "
-						+ "Preço unitário: " + rs.getDouble("preco_unitario"));
+						+ rs.getDouble("preco_unitario"));
 			}
 
 		} catch (SQLException e) {
@@ -62,7 +62,7 @@ public class ProdutosDAO {
 				java.sql.Statement stms = conn.createStatement();
 				ResultSet rs = stms.executeQuery(sql)) {
 			while (rs.next()) {
-				prod.add("Id: " + rs.getInt("id_unidade") + " - " + "Ciglas: " + rs.getString("cigla") + " - " + "Unidade: " + rs.getInt("unidade"));
+				prod.add("Id: " +rs.getInt("id_unidade") + " - " + "Cigla: " + rs.getString("cigla") + " - " + "Unidade: "+ rs.getInt("unidade"));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -72,11 +72,11 @@ public class ProdutosDAO {
 	}
 
 	// atualizar unidades
-	public void atualizarUni(int id_unidade, String novaCigla, int novaUnidade) {
+	public void atualizarUni(int id_unidade, String novaCigla, String novaUnidade) {
 		String sql = "UPDATE unidades SET cigla = ?, unidade = ? WHERE id_unidade = ?";
 		try (Connection conn = Conexao.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, novaCigla);
-			stmt.setInt(2, novaUnidade);
+			stmt.setString(2, novaUnidade);
 			stmt.setInt(3, id_unidade);
 			stmt.executeUpdate();
 			System.out.println("Unidade atualizada com sucesso!");
@@ -87,12 +87,12 @@ public class ProdutosDAO {
 	}
 
 	// atualizar produtos
-	public void atualizarProd(int id_produtos, String nome_produto, int quantidade, int cod_unidade,
+	public void atualizarProd(int id_produtos, String nome_produto, double quantidade, int cod_unidade,
 			double preco_unitario) {
 		String sql = "UPDATE produtos SET nome_produto = ?, quantidade = ?, cod_unidade = ?, preco_unitario = ?  WHERE id_produtos = ?";
 		try (Connection conn = Conexao.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, nome_produto);
-			stmt.setInt(2, quantidade);
+			stmt.setDouble(2, quantidade);
 			stmt.setInt(3, cod_unidade);
 			stmt.setDouble(4, preco_unitario);
 			stmt.setInt(5, id_produtos);

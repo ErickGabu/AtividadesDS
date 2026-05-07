@@ -7,6 +7,5 @@
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="C:/Users/USER/OneDrive/Desktop/postgresql-42.7.11.jar"/>
-	<classpathentry kind="lib" path="C:/Users/dell inspire/Downloads/postgresql-42.7.11.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

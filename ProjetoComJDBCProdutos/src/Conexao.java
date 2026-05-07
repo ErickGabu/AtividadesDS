@@ -3,7 +3,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class Conexao {
-	private static final String URL = "jdbc:postgresql://localhost:5432/centec04";
+	private static final String URL = "jdbc:postgresql://localhost:5432/base_produtos";
 	private static final String USER = "postgres";
 	private static final String PASSWORD = "12345678";
 

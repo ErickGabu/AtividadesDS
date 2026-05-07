@@ -12,14 +12,16 @@ public class AlunoDAO {
 //INSERT
 	public void inserir(String nome, String cpf) {
 		String sql = "INSERT INTO alunos(nome, cpf) VALUES (?,?)";
-		try (Connection conn = Conexao.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+		try (Connection conn = Conexao.getConnection(); 
+				PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, nome);
-			stmt.setString(1, cpf);
+			stmt.setString(2, cpf);
 			stmt.executeUpdate();
 			System.out.println("Aluno inserido com sucesso!");
 
 		} catch (SQLException e) {
 			e.printStackTrace();
+			System.out.println("Falha na inserção do aluno! ");
 		}
 	}
 
@@ -31,30 +33,34 @@ public class AlunoDAO {
 	             Statement stmt = conn.createStatement();
 	             ResultSet rs = stmt.executeQuery(sql)) {
 	            while (rs.next()) {
-	                alunos.add(rs.getInt("id_aluno") + " - " + rs.getString("nome") + " - " + rs.getString("cpf"));
+	                alunos.add(rs.getInt("id") + " - " + rs.getString("nome") + " - " + rs.getString("cpf"));
 	            }
 	        } catch (SQLException e) {
 	            e.printStackTrace();
+	            System.out.println("Falhas na consulta de Aluno!");
 	        }
 	        return alunos;
 	    }
 	 
 	 //UPDATE
 	 public void atualizar(int id_aluno, String novoNome, String novoCpf) {
-		 String sql = "UPDATE alunos SET nome = ?, cpf = ? WHERE id_aluno = ?";
+		 String sql = "UPDATE alunos SET nome = ?, cpf = ? WHERE id = ?";
 		 try (Connection conn = Conexao.getConnection();
 				 PreparedStatement stmt = conn.prepareStatement(sql)){
-			 stmt.setInt(1, id_aluno);
+			 stmt.setString(1, novoNome);
+			 stmt.setString(2,novoCpf);
+			 stmt.setInt(3, id_aluno);
 			 stmt.executeUpdate();
-			 System.out.println("Aluno deletado com secesso!");
+			 System.out.println("Aluno atualizado com secesso!");
 			 }catch (SQLException e) {
 				 e.printStackTrace();
+				 System.out.println("Falha na atualização do aluno! ");
 		 }
 	 }
 	 
 	 //DELETE
 	 public void deletar(int id_aluno) {
-		 String sql = "DELETE FROM aluno WHERE id_aluno = ?";
+		 String sql = "DELETE FROM alunos WHERE id = ?";
 		 try(Connection conn = Conexao.getConnection();
 				 PreparedStatement stmt = conn.prepareStatement(sql)){
 			 stmt.setInt(1, id_aluno);
@@ -62,6 +68,7 @@ public class AlunoDAO {
 			 System.out.println("Aluno deletado com sucesso!");
 		 }catch (SQLException e) {
 			 e.printStackTrace();
+			 System.out.println("Falha na exclusão do Aluno!");
 		 }
 	 }
 
